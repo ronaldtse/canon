@@ -48,6 +48,10 @@ module Canon
             # Skip if attribute content should be ignored
             next if ignore_by_content?(value, opts)
 
+            # Skip empty-string attributes - they're semantically equivalent to absent
+            # attributes in XML (e.g., rowspan="" vs absent rowspan both mean "use default")
+            next if value.to_s.empty?
+
             # Apply match options for attribute values
             behavior = match_opts[:attribute_values] || :strict
             value = MatchOptions.process_attribute_value(value, behavior)
@@ -75,6 +79,10 @@ module Canon
 
             # Skip if attribute content should be ignored
             next if ignore_by_content?(value, opts)
+
+            # Skip empty-string attributes - they're semantically equivalent to absent
+            # attributes in XML (e.g., rowspan="" vs absent rowspan both mean "use default")
+            next if value.to_s.empty?
 
             # Apply match options for attribute values
             behavior = match_opts[:attribute_values] || :strict
